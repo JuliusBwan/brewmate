@@ -21,7 +21,7 @@ Remove a bracket - Syntax Error ("(" was never closed)
 
 1.4 The Salesforce Connect ( Find one thing you did at work this week in 
 Salesforce and write two sentences on what you think is happening underneath it.)
-- Salesforce records are abstracted by the UI display covering 
+- Salesforce records (databse) are abstracted by the UI display covering 
 the tables (rows and columns) they belong to.
 
 Reflection question. 
@@ -33,18 +33,18 @@ first six months?
 #Chapter 2
 2.1 
 What is a CPU?
-- A group of components consisting of transistors, that 
-execute instructions.
+- It executes instructions; it fetches, decodes and executes them.
 
 What is the difference between an interpreter and a compiler?
-- An interpreter reads each line of code and runs it before 
-moving to the next line of code while a compiler first
-translates/reads the whole code before running it.
+- An interpreter translates and executes line by line
+while 
+a compiler translates the code into machine code before running it.
 
 why salesforce have governor limits?
-- Governor limits prevent a single transaction of code execution
-from using up all the resources on the platform that are shared
- amongst other salesforce users.
+- Salesforce is multi-tenant, many orgs share the same infrastructure.
+Governor limits cap what a single transaction can consume, so as not
+to starve others. The limit are set per transanction and not per org,
+so the solution is to split work across transanctions.
 
 2.2 Binary by hand
 
@@ -61,29 +61,31 @@ Conversion Math
 10001 => 17
 
 
-2.3 Read the chef's recipe
-Step 2 fetches data
+2.3 Read the chef's recipe (dis.dis())
+Step 2 fetches value
+Step 4 fetches value
 step 6 does the multiplication
 
 2.4 - The tower narration
 - When i type "System.debug('hello')" on the debug log,
-i'm instructing apex to display the arg onto the log.
+I'm instructing the runtime to write the argument onto the debug log.
+On save, the code gets compiled (checks syntax, errors) into bytecode.
+On execution, the code is run by the salesforce application server
+and keeps a count of what the transaction consumes. (queries, DML,
+CPU, heap time). 
+When the limit is crossed, it throws LimitException
 
-The request is  sent to the salesforce servers, 
-code compiles if no errors, the CPU executes the 
-task within the governor limits through a series 
-of switching transistors on and off.
 
 2.5 - Limit archaeology
 AsyncException 
-This exception ran because i poorly designed code
-to run in the background when resources are available.
-This limit was protecting the CPU and over use of
-salesforce shared resources. 
-- The poor design was setting up code to run in the future
-which would trigger other code to run in the future as well.
-- The right design was queueing my code to runwhen resources
- are available.
+This exception ran because i designed a future method
+to call another future method.
+Futures are fire-and-forget with no handle on the job, so
+a future calling another future is an untrackable chain 
+that the platform can't manage.
+
+The solution was a Queueable. It does the same but provides
+a jobId i can monitor and supports controlled chaining
 
 Reflection question
 - I imagined deploying code... nothing
@@ -170,3 +172,68 @@ protections you've been living inside, unaware, for six months.
 What does that suggest about how much other protective engineering 
 is embedded in the platform's design choices? Keep the 
 answer; this question becomes a running theme.
+
+
+Chapter 4
+4.1 
+function 
+- A named group of instructions performing a particular task.
+
+parameter vs argument
+- Parameter refers to the specific storage spot for your method/function
+- argument refers to the actual information placed in that storage bo space (parameter)
+
+return vs print
+- return refers to an instructing the method/function to 
+give back a value after running the logic.
+- print refers to instructing the function to display some value
+
+scope
+- refers to the area of a function/method/program where the
+ variable and its value are recognised
+
+pure function 
+- is a function that relies solely on the values from its
+ own variables and parameters, and not outside values 
+
+DRY 
+- Dont repeat yourself. Don't repeat / duplicate the code, 
+use functions where possible
+
+single responsibility
+- each function should hold logic for a singular task / 
+responsibility. 
+
+
+Exercise 4.4 
+Add calculate_deposit(price, deposit_rate=Decimal("0.25")) to the toolkit — BrewMate takes 25% up front on 
+machines — returning the deposit on the VAT-inclusive total. 
+
+It must call your existing functions, 
+not repeat their logic. One new function, zero new arithmetic homes. 
+
+
+
+Reflection question. 
+Your TriggerHandler framework at work is, structurally, a set of named 
+methods (beforeInsert, afterUpdate…) that the framework calls at the right moment — 
+functions handed over to be invoked later. 
+
+Where else in Salesforce does the platform call your 
+code rather than you calling it? (Collect examples; this pattern has a name — inversion of 
+control — and it's a Chapter 10 headliner.)
+
+4.9 Chapter project — Ship the toolkit 
+1. Build pricing.py complete with Exercise 4.4's deposit function and a price sheet 
+covering all six products plus one charity line. 
+
+2. Prove the DRY payoff physically: Marcus announces the rounding rule is now 
+HALF_EVEN (he's read about banker's rounding and feels things). Make the change. 
+
+Count your edits. Write the number in a comment at the top of the file. Then change it 
+back — HALF_UP stands, per HMRC. The point was the count. 
+
+3. Build the Apex Pricing class in your dev org with both overloads; exercise it from 
+Anonymous Apex; screenshot the log. 
+
+4. Commit and push:
