@@ -1,6 +1,4 @@
+quantity = 2
 
-def say_my_name(val):
-    return val * 3
-
-
-print(3 + say_my_name("Olga"))
+if quantity == 10:
+    print('Yes')
