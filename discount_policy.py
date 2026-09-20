@@ -68,3 +68,8 @@ def price_order(quantity, unit_price, extra_discount):
     total = discounted + vat
 
     return {"pre_VAT_total": pre_VAT_total, "discount": discount, "status": status, "discounted": discounted, "vat": vat, "total": total}
+
+def quote_order(product_name, quantity, extra_discount):
+    if product_name in None:
+        print("No such product") 
+

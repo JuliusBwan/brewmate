@@ -306,3 +306,36 @@ I wouldn't change this.
 Records are copies of other records, flows/triggers can see all records in org.
 Thousands of records are created at once (lots of DML)
 I wouldn't change this
+
+Chapter 6 - Lists and Arrays
+Exercise 6.1
+Array - a list of items arranged in contiguity (next to each other)
+
+dynamic array - arrays that allow values to be added/removed unlike static array
+
+reference - when an array if shallow copied, it still refers to the original array 
+value semantics - means that values in an array matter that copying it creates independent 
+    duplicates that behave identically
+
+aliasing - a situation where a value can be accessed by various different names. 
+
+shallow copy - making a duplicate of a list that still references the original
+
+linear search - searching through an array from one item to another
+
+tuple - collection of items separated by commas and enclosed within brackets ()
+
+Exercise 6.2
+food = ["pizza", "rice", "carrot"]
+drinks = food
+
+drinks.append("soda")
+print(drinks) # ===> ['pizza', 'rice', 'carrot', 'soda']
+
+drinks = food.copy()
+drinks.append("water")
+print(drinks) # ===> ['pizza', 'rice', 'carrot', 'soda', 'water]
+
+-----------------------------
+Append time: 0.000241 seconds
+Front insertion time: 0.027908 seconds
