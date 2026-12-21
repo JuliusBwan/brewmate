@@ -26,12 +26,13 @@ def format_quote_line(name, price, vat_rate = STANDARD_VAT):
 def calculate_deposit(price, deposit_rate = Decimal("0.25")):
     return calculate_total(price, STANDARD_VAT ) * deposit_rate
 
+
 # --- Presentation layer: the callers decide what to show --- 
 print("BREWMATE PRICE SHEET")
-print(format_quote_line("Piccolo", Decimal("450.00")))      
-print(format_quote_line("Mezzo", Decimal("1200.00")))     
-print(format_quote_line("Grande", Decimal("2800.00")))      
-print(format_quote_line("Starter", Decimal("49.00"))) 
-print(format_quote_line("Professional", Decimal("129.00"))) 
-print(format_quote_line("Enterprise",   Decimal("299.00"))) 
-print(format_quote_line("Charity deal", Decimal("1200.00"), Decimal("0")))  # Sarah's zero-VAT ]
+print(format_quote_line("Piccolo", Decimal("450.00")))
+print(format_quote_line("Mezzo", Decimal("1200.00")))
+print(format_quote_line("Grande", Decimal("2800.00")))
+print(format_quote_line("Starter", Decimal("49.00")))
+print(format_quote_line("Professional", Decimal("129.00")))
+print(format_quote_line("Enterprise",   Decimal("299.00")))
+print(format_quote_line("Charity deal", Decimal("1200.00"), Decimal("0")))  # Sarah's zero-VAT
