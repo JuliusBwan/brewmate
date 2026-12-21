@@ -34,4 +34,4 @@ print(format_quote_line("Grande", Decimal("2800.00")))
 print(format_quote_line("Starter", Decimal("49.00"))) 
 print(format_quote_line("Professional", Decimal("129.00"))) 
 print(format_quote_line("Enterprise",   Decimal("299.00"))) 
-print(format_quote_line("Charity deal", Decimal("1200.00"), Decimal("0")))  # Sarah's zero-VAT 
+print(format_quote_line("Charity deal", Decimal("1200.00"), Decimal("0")))  # Sarah's zero-VAT ]

@@ -1,4 +1,4 @@
-#BreMate Ltd ---- Product Catalogue
+ #BreMate Ltd ---- Product Catalogue
 #CHapter 6: one home for every product. Priya's tidy desk, in code.
 
 from decimal import Decimal
