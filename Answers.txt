@@ -1,27 +1,27 @@
 #Chapter 1
 1.1 - The Tower
-Flows are abstracted by Apex
-Apex is abstracted by Java
-Java is abstracted by machine code
-Machine code is abstracted by transistors
-transistors are abstracted by physics
+Flows are abstracted by Apex.
+Apex is abstracted by Java.
+Java is abstracted by machine code.
+Machine code is abstracted by transistors.
+Transistors abstracted by physics.
 
 1.2 - Spot the Level
-I'll add a avalidation rule to block discounts over 20% - Configurator
+I'll add a validation rule to block discounts over 20% - Configurator
 I'll write a trigger that checks the discount before insert - Developer
 I want to know how many quote lines arrive per transaction
     and whether this rule will ever need to consult another 
     object; that determines whether this belongs in a 
-    validation rule, a trigger, or a CPQ price rule - Enginner
+    validation rule, a trigger, or a CPQ price rule - Engineer
 
 1.3 Break your program deliberately
 Remove a quote - Syntax Error (Unterminated String lateral)
-Misspell print - Name Error (prit is not defined. Did you mean print?)
+Misspell print - Name Error (print is not defined. Did you mean print?)
 Remove a bracket - Syntax Error ("(" was never closed)
 
 1.4 The Salesforce Connect ( Find one thing you did at work this week in 
 Salesforce and write two sentences on what you think is happening underneath it.)
-- Salesforce records (databse) are abstracted by the UI display covering 
+- Salesforce records (database) are abstracted by the UI display covering
 the tables (rows and columns) they belong to.
 
 Reflection question. 
@@ -43,8 +43,8 @@ a compiler translates the code into machine code before running it.
 why salesforce have governor limits?
 - Salesforce is multi-tenant, many orgs share the same infrastructure.
 Governor limits cap what a single transaction can consume, so as not
-to starve others. The limit are set per transanction and not per org,
-so the solution is to split work across transanctions.
+to starve others. The limits are set per transaction and not per org,
+so the solution is to split work across transactions.
 
 2.2 Binary by hand
 
