@@ -24,7 +24,7 @@ def format_quote_line(name, price, vat_rate = STANDARD_VAT):
     return f"{name: <14}£{price:>9} VAT £{vat:>8} Total £{total:>9}"
 
 def calculate_deposit(price, deposit_rate = Decimal("0.25")):
-    return calculate_total(price, STANDARD_VAT ) * deposit_rate
+    return deposit_rate * calculate_total(price, STANDARD_VAT )
 
 
 # --- Presentation layer: the callers decide what to show --- 
