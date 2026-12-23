@@ -77,22 +77,6 @@ for quantity, extra in test_cases2:
     print(f"qty {quantity:>3}, extra {extra:>5} --> {final} [{status}]")
 
 
-#
-#     # Step 2 — ask the policy engine what discount applies
-#     discount, status = evaluate_discount(quantity, extra_discount)
-#     discounted = to_pennies(pre_VAT_total * (1 - discount))
-#
-#     # Step 3 & 4 — VAT on the discounted amount, already rounded by the toolkit
-#     vat = calculate_vat(discounted)
-#     total = discounted + vat
-#
-#     return {"pre_VAT_total": pre_VAT_total, "discount": discount, "status": status, "discounted": discounted, "vat": vat, "total": total}
-#
-# def quote_order(product_name, quantity, extra_discount):
-#     if product_name in None:
-#         print("No such product")
-#
-
 #Exercise 5.4
 #Given a hardcoded list of ten order values:
     #produce (a) all the totals including VAT, using your Chapter 4 toolkit
