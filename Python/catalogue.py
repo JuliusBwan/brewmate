@@ -2,7 +2,7 @@
 #CHapter 6: one home for every product. Priya's tidy desk, in code.
 
 from decimal import Decimal
-from pricing import calculate_vat, calculate_total #Chapter 4, imported!
+from pricing import calculate_vat, calculate_total, format_quote_line  # Chapter 4, imported!
 
 catalogue = [
     ("Piccolo", Decimal("450.00"), "machine"), ("Mezzo", Decimal("1200.00"), "machine"),
@@ -35,7 +35,7 @@ def find_product(products, wanted_name):
         return None                 #honest 'not found' ---- the caller must guard!
 
 # ---- Marcus' sectioned price sheet ----
-print_price_sheet(filter_by_type(catalogue, "machine"), "COFFE MACHINES")
+print_price_sheet(filter_by_type(catalogue, "machine"), "COFFEE MACHINES")
 print_price_sheet(filter_by_type(catalogue, "subscription"), "SUBSCRIPTIONS (monthly)")
 
 # ---- Sarah's lookup ----
@@ -51,7 +51,6 @@ def average_price(products):
     total_price = 0
     for product in products:
         total_price += product[1]
-
     return total_price / len(products)
 
 def most_expensive(products):
@@ -59,5 +58,23 @@ def most_expensive(products):
     for product in products:
         if product[1] >= Decimal("450.00"):
             most_expensive_products.append(product)
-            
     return most_expensive_products
+
+#find the product (guard the miss!),
+#run the quantity through evaluate_discount for the volume tier and cap
+#price the result through the Chapter 4 toolkit,
+#return a printable summary.
+
+
+from discount_policy import evaluate_discount, STANDARD_VAT
+
+def quote_order(product_name, quantity, extra_discount):
+    found_pdt = find_product(catalogue, product_name)
+    if found_pdt is None:
+        return None
+    else:
+        pdt_name, pdt_price, pdt_type = found_pdt
+        discount = evaluate_discount(quantity, extra_discount)
+        discounted_price = pdt_price * (1 - discount)
+        order_line = format_quote_line(pdt_name, discounted_price, STANDARD_VAT)
+    return order_line
